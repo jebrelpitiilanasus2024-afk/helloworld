@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About Me - Jebrel Pitiilan </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" />
+    <style>
+        .gradient-text {
+            background: linear-gradient(to right, #00c6ff, #0072ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-10 bg-gradient-to-br from-indigo-500 to-purple-700 text-white font-sans text-center">
+
+    <h1 class="text-5xl sm:text-4xl uppercase tracking-wider mb-8 gradient-text font-extrabold">ABOUT ME</h1>
+
+    <div id="content" class="story-box bg-black bg-opacity-30 rounded-2xl p-8 max-w-xl backdrop-blur-md shadow-lg">
+       
+    <img src="169675385_507484147092170_9071941545687164943_n.jpg" alt="Jebrel Pitiilan" class="w-32 h-32 object-cover rounded-full mx-auto mb-6 border-4 border-yellow-400 shadow-lg" />
+
+        <p class="text-lg leading-relaxed mb-4">
+            Hi! I'm <strong>Jebrel R. Pitiilan</strong>, an IT student at <strong>Philippine Agro-Industrial College Inc</strong>. I began my journey in 2023 to pursue a degree in BS Information Technology because I'm passionate about programming and web design.
+        </p>
+        <p class="text-lg leading-relaxed mb-6">
+            While I'm still learning and growing, I already have a solid foundation in both programming and design. I'd love to show you some of the skills I've developed so far!
+        </p>
+
+        <button id="viewSkillsBtn" class="bg-black bg-opacity-30 backdrop-blur-md shadow-lg rounded-2xl px-6 py-4 text-white font-semibold hover:bg-opacity-50 focus:outline-none focus:ring-4 focus:ring-yellow-400 focus:ring-opacity-75 transition" aria-label="View my skills">
+            View
+        </button>
+    </div>
+
+    <script>
+        const contentDiv = document.getElementById('content');
+        const btn = document.getElementById('viewSkillsBtn');
+
+        btn.addEventListener('click', () => {
+            contentDiv.innerHTML = `
+                <h2 class="text-3xl font-bold mb-6 gradient-text">My Skills</h2>
+                <ul class="text-left list-disc list-inside space-y-3 text-lg">
+                    <li><i class="fas fa-code mr-2 text-yellow-400"></i> Programming: JavaScript, C++, Java</li>
+                    <li><i class="fas fa-paint-brush mr-2 text-yellow-400"></i> Web Design: HTML5, CSS, Tailwind CSS</li>
+                    <li><i class="fas fa-database mr-2 text-yellow-400"></i> Databases: MySQL</li>
+                </ul>
+                <button id="backBtn" class="mt-8 bg-black bg-opacity-30 backdrop-blur-md shadow-lg rounded-2xl px-6 py-4 text-white font-semibold hover:bg-opacity-50 focus:outline-none focus:ring-4 focus:ring-yellow-400 focus:ring-opacity-75 transition" aria-label="Go back to About Me">
+                    Back
+                </button>
+            `;
+
+            const backBtn = document.getElementById('backBtn');
+            backBtn.addEventListener('click', () => {
+                contentDiv.innerHTML = `
+                    <img src="169675385_507484147092170_9071941545687164943_n.jpg" alt="Jebrel" class="w-32 h-32 object-cover rounded-full mx-auto mb-6 border-4 border-yellow-400 shadow-lg" />
+                    <p class="text-lg leading-relaxed mb-4">
+                        Hi! I'm <strong>Jebrel</strong>, an IT student at <strong>Philippine Agro-Industrial College Inc</strong>. I began my journey in 2023 to pursue a degree in BS Information Technology because I'm passionate about programming and web design.
+                    </p>
+                    <p class="text-lg leading-relaxed mb-6">
+                        While I'm still learning and growing, I already have a solid foundation in both programming and design. I'd love to show you some of the skills I've developed so far!
+                    </p>
+                    <button id="viewSkillsBtn" class="bg-black bg-opacity-30 backdrop-blur-md shadow-lg rounded-2xl px-6 py-4 text-white font-semibold hover:bg-opacity-50 focus:outline-none focus:ring-4 focus:ring-yellow-400 focus:ring-opacity-75 transition" aria-label="View my skills">
+                        View
+                    </button>
+                `;
+
+                const newViewBtn = document.getElementById('viewSkillsBtn');
+                newViewBtn.addEventListener('click', () => {
+                    btn.click();
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
